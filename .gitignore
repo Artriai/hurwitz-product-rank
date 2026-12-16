@@ -1,0 +1,13 @@
+.lake/
+mathlib/
+run/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.trace
+*.aux
+*.log
+*.out
+!evidence/*.log
+!tests/*.log

@@ -1,0 +1,13 @@
+tau_transcendental: Classical.choice, Quot.sound, propext
+rank_upper_bound: Classical.choice, Quot.sound, propext
+theorem1: Classical.choice, Quot.sound, propext
+strong_chowla_milnor: Classical.choice, Quot.sound, propext
+hamahata_5_2: Classical.choice, Quot.sound, propext
+strong_hamahata: Classical.choice, Quot.sound, propext
+hamahata_2_3_counterexample: Classical.choice, Quot.sound, propext
+theorem5_necessary: Classical.choice, Quot.sound, propext
+theorem5: Classical.choice, Quot.sound, propext
+from_assembly_types: Classical.choice, Quot.sound, propext
+project: 36 files, no forbidden tokens
+openai/math subset: 105 files, no forbidden tokens
+PASS: all expected axiom reports, no nonstandard dependencies.

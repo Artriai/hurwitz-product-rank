@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{12595A}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdftitle={Ranks of Hurwitz zeta products}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\overline{\Q}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathbf{1}}
+\newcommand{\sigt}{\operatorname{sig}}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\sha}{0a7d702ba75db81ba09de7600adeefcd637588c1}
+\newcommand{\oairef}[2]{\href{https://github.com/openai/math/blob/\sha/lean/OAI/NumberTheory/Transcendence/#1.lean}{\texttt{#2}}}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{Ranks of Hurwitz zeta products}\\[4pt]\large A character-count formula and two consequences of the\\ arithmetic tensor geometry period results}
+\date{Research note, 16 December 2026}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce the rank over an arbitrary number field of a finite union of complete blocks of products of Hurwitz zeta values at rational arguments to a count of triples. We obtain the strong Chowla--Milnor conjecture and Hamahata's Conjecture~5.2. We give an if-and-only-if full-rank criterion without coprimality, and a quantitative consequence. The deep input is isolated: the polylogarithm derivation theorem in the December 2026 OpenAI arithmetic tensor geometry formalization. The optional approximation result uses its curve-period subspace theorem. The Lean~4 companion checks the main deductions with explicit upstream premises. We do not claim an independent verification of all upstream results, peer review, or priority.
+\end{abstract}
+
+\section{The question and the answer}
+For $k\ge2$, $q\ge1$ integers, let $U_q=(\Z/q\Z)^\times$,
+$\xi_q=e^{2\pi i/q}$ and $\tau=2\pi i$. Represent $a\in U_q$ by $1\le a\le q$ (including $a=1$ if $q=1$) and put
+\[
+ X_{k,q,a}=q^{-k}\zeta(k,a/q)
+ =\sum_{\substack{n\ge1\\n\equiv a\pmod q}}n^{-k}.
+\]
+A block $B=((k_i,q_i))_{i=1}^r$ consists of the products $\prod_i X_{k_i,q_i,a_i}$ as the $a_i$ independently traverse $U_{q_i}$. The empty block contributes $1$. Using $\zeta$ in place of $X$ does not affect a rank: each block is rescaled by a nonzero rational number.
+
+Let $\mathcal B$ be a finite list of blocks, $K\subset\C$ a number field, $N$ the least common multiple of all moduli (default $1$), and
+\[
+ H=\Gal(K(\xi_N)/K)\ \subseteq U_N
+ \quad\text{via}\quad \xi_N\longmapsto \xi_N^h .
+\]
+A character $\chi_i$ of $U_{q_i}$ is extended by zero to nonunits. Its inducing primitive character is $\chi_i^*$, with conductor one allowed. Write $C$ for the indices where $\chi_i(-1)=(-1)^{k_i}$ (critical) and $D$ for the remaining indices (noncritical). For every tuple of characters of a block, form
+\begin{equation}\label{sig}
+ \sigt(B,\boldsymbol\chi)=
+ \left(\sum_{i\in C}k_i,\quad
+ [\,(k_i,\chi_i^*):i\in D\,]_{\rm multiset},\quad
+ \left.\prod_{i\in C}\chi_i\right|_{H}\right).
+\end{equation}
+Restrictions use the maps $H\to U_{q_i}$. Multiplicity matters in the middle entry. The empty signature is $(0,\varnothing,\id)$.
+
+\begin{theorem}[Rank formula]\label{main}
+Using input \textup{(V)} below, the dimension over $K$ of the span of all the blocks is the number of distinct signatures \eqref{sig}. The resulting upper bound does not require \textup{(V)}.
+\end{theorem}
+
+\begin{corollary}[Two public conjectures]\label{two}
+\begin{enumerate}
+\item For all integers $k,q>1$ the $\varphi(q)+1$ numbers $1$ and $\zeta(k,a/q)$, $a\in U_q$, are linearly independent over $\Q$ \cite[p.~1342]{GMR}.
+\item Suppose $q_i>2$ are pairwise coprime, $m_i\ge1$, and $\Phi_{\prod q_i}$ is irreducible over $K$. Then all $\prod_i\varphi(q_i)$ numbers
+\[
+ \prod_{i=1}^r\psi^{(m_i)}(a_i/q_i),\qquad a_i\in U_{q_i},
+\]
+are linearly independent over $K$, as in \cite[Conjecture~5.2]{Ham}. Here $\psi=(\log\Gamma)'$ and the derivatives have positive order. The result still holds if one adjoins $1$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For a single full rational block $H=U_q$. Critical characters are distinguished by the last entry, noncritical ones by the middle entry (a primitive character induces a unique character at a fixed level). Neither type gives the empty signature. This includes $q=2$.
+
+For the second statement $k_i=m_i+1$ since $\psi^{(m)}(x)=(-1)^{m+1}m!\zeta(m+1,x)$, by differentiating the usual series for $\psi$. Irreducibility gives $H=U_N=\prod_i U_{q_i}$. The last entry determines the nontrivial critical characters in their own slots by restriction to each direct factor. Every nontrivial primitive label in the middle has conductor $f>1$ dividing exactly one $q_i$, so it determines its slot and the induced character. All remaining slots have the trivial character. This handles repeated odd weights: a principal noncritical factor can occur more than once, but the other slots have already been identified. The signature is injective and never empty.
+\end{proof}
+
+\section{The precise transcendence input}
+Here is the part of the December 2026 period theory being used. This is not a consequence of algebraic independence of the odd Riemann zeta values alone.
+
+\medskip
+\noindent\textbf{(V)} For each $w\ge2$ and $t\in U_N$ there is a field derivation $\delta_{w,t}:\C\to\C$ annihilating $\A(\tau)$ such that for $k\ge2$ and $z^N=1$,
+\[
+ \delta_{w,t} \Li_k(z)=
+ \begin{cases}
+ 2k\big(\Li_k(z^t)-(-1)^k\Li_k(z^{-t})\big)& k=w,\\
+ 0& k\ne w .
+ \end{cases}
+\]
+Here $\Li_k(z)=\sum_{n\ge1} z^n/n^k$; no regularization at $z=1$ is needed. In particular, the derivations need not be continuous and are \emph{not} applied term by term to an infinite series.
+
+\medskip
+This is the finite-level specialization of \cite{OAI}, \texttt{PolylogVelocityTheorem.assembled}. Extend $z\mapsto z^t$ on $\mu_N$ to an automorphism of $\C$ by extending the cyclotomic embedding, fixing a transcendence basis and then extending to the algebraic closure. In \texttt{PolylogVelocity.formula} put $d=k-1$; the value of \texttt{pathLi} is the convergent series in this range. Complex conjugation of $\Li_k(z^t)$ gives $\Li_k(z^{-t})$. The derivation kills the field $F_1$ of one-motive periods, which contains $\A$ and $\tau$ (the logarithm field is contained in $F_1$ and $\exp(\tau)=1$). References to the actual formal declarations are given below. We include the short passage to the needed independence to expose the role of this input; the corresponding Dirichlet theorem itself is already in \cite{OAI}.
+
+\begin{lemma}[Separation of monomials]\label{sep}
+Under \textup{(V)}, $\tau$ and the $L(k,\rho)$, for all primitive $\rho$ of conductor dividing $N$ with $k\ge2$ and $\rho(-1)=(-1)^{k-1}$, are jointly algebraically independent over $\A$.
+\end{lemma}
+\begin{proof}
+For $f=\cond(\rho)$ set $a_j=f^{-1}\sum_{u\bmod f}\rho(u)\xi_f^{-ju}$. Finite Fourier inversion and absolute convergence give
+\[
+ \sum_{j\bmod f}a_j\Li_k(\xi_f^{jt})=\rho(t)L(k,\rho),\qquad t\in U_N .
+\]
+The identity includes $f=1$. Applying (V) to the \emph{finite} expansion for $t=1$ and using the displayed identity at $t$ and $-t$ gives
+\[
+ \delta_{w,t} L(k,\rho)=\id_{w=k}\,4k\,\rho(t)L(k,\rho).
+\]
+Products $\prod_{k,\rho}L(k,\rho)^{b_{k,\rho}}$ are nonzero by the absolutely convergent Euler products. They are common eigenvectors with eigenvalues $4w\sum_\rho b_{w,\rho}\rho(t)$. Distinct exponent arrays have distinct joint eigenvalues: distinct primitive characters inflate to distinct characters on $U_N$, and those characters are linearly independent. A shortest nonzero relation over $\A(\tau)$ among the monomials would be shortened by applying a suitable $\delta_{w,t}$ and subtracting the eigenvalue of one term times the relation. One-term relations are impossible. Finally $\tau$ is transcendental by Lindemann's theorem. Equivalently, this lemma follows from the \texttt{all} projection of \texttt{DirichletOverOne.assembled}.
+\end{proof}
+
+\section{A polynomial model for the residue values}
+Let $M=\lcm(N,\varphi(N))$, $F=K(\xi_M)$ and $\Gamma=\Gal(F/K)$. This field contains all character values involved since $\varphi(q)\mid\varphi(N)$ for $q\mid N$. Use indeterminates $T$ and $Y_{k,\rho}$ for the finite collection of weights in the blocks and all eligible labels in Lemma~\ref{sep}. The evaluation $T\mapsto\tau$, $Y_{k,\rho}\mapsto L(k,\rho)$ is injective on $F[T,Y]$ by the lemma.
+
+Write $s=(-1)^k$ and $X_a=X_{k,q,a}$. Set
+\begin{equation}\label{h}
+ h_a=\tau^{-k}(X_a+sX_{-a})=
+ -\frac{1}{q\,k!}\sum_{v=0}^{q-1}\xi_q^{-av} B_k(v/q).
+\end{equation}
+Indeed the left side sums over all nonzero signed integers in the residue class, then divides by $\tau^k$. Insert the additive character filter and the Fourier expansion of $B_k$, which converges absolutely for $k\ge2$. That expansion follows by integrating the Fourier coefficients by parts using $B_j'=jB_{j-1}$, $B_j(1)=B_j(0)$ for $j\ne1$ and $B_1(1)-B_1(0)=1$. Thus $h_a\in\Q(\xi_q)$, and $\sigma(h_a)=h_{ua}$ for $\sigma(\xi_q)=\xi_q^u$.
+
+For $\chi$ modulo $q$ put
+\[
+ \beta_\chi=\prod_{\substack{p\mid q\\p\nmid \cond(\chi^*)}}
+ (1-\chi^*(p)p^{-k})\in F^\times .
+\]
+Then $L(k,\chi)=\beta_\chi L(k,\chi^*)$ by deleting Euler factors. For critical $\chi$,
+\[
+ c_\chi=\tfrac12\sum_{a\in U_q}\chi(a)h_a=\tau^{-k}L(k,\chi)\in F^\times.
+\]
+All scalar factors above are nonzero because $k>1$. Since $\sum_a\chi(a)X_a=L(k,\chi)$, Fourier inversion on $U_q$ realizes $X_a$ as the evaluation of
+\begin{equation}\label{P}
+ P_{k,q,a}=\tfrac12 T^k h_a
+ +\frac1{\varphi(q)}\sum_{\chi(-1)=-s}\chi(a)^{-1}\beta_\chi Y_{k,\chi^*}.
+\end{equation}
+The first term accounts for the entire critical projection. In particular the normalization works even when $a=-a$ in $U_q$ for $q=1,2$.
+
+\section{Descent and diagonalization}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Regard the products of \eqref{P} as rows $P_j$ in a polynomial space. Their $K$-rank is the $F$-rank of
+\[
+ (\sigma(P_j))_{\sigma\in\Gamma}\ \in\ \prod_{\sigma\in\Gamma}F[T,Y],
+\]
+where $\sigma$ acts on \emph{coefficients only}. In fact $F\otimes_K F\simeq\prod_{\sigma\in\Gamma} F$ by $a\otimes b\mapsto(a\sigma(b))_\sigma$, and we apply this isomorphism to the finitely many monomial coordinates. This descent is essential: applying a character matrix directly over $K$ would generally be invalid.
+
+In component $\sigma$ perform the same invertible variable permutation for all rows:
+$Y_{k,\rho}\mapsto Y_{k,\sigma\rho}$, where $(\sigma\rho)(b)=\sigma(\rho(b))$. The conductor and parity are unchanged and $(\sigma\chi)^*=\sigma(\chi^*)$. Thus reindexing the sum in \eqref{P} restores its entire noncritical term, including $\sigma(\beta_\chi)=\beta_{\sigma\chi}$. Only $h_a$ changes, to $h_{t_\sigma a}$ where $t_\sigma\in H$ is the image of $\sigma$. This permutation is on \emph{formal} variables, not a proposed action on transcendental numbers.
+
+Now transform the rows in each block over $F$, using the tensor product of the invertible character matrices $(\chi(a))_{\chi,a}$. A one-factor row for $\chi$ has component
+\[
+ \begin{cases}
+ c_\chi\,\chi(t_\sigma)^{-1}T^k&\text{if critical},\\
+ \beta_\chi Y_{k,\chi^*}&\text{if noncritical}.
+ \end{cases}
+\]
+For a product the transform factors because all residue tuples occur. Up to a nonzero scalar in $F$, the row of signature $(d,\mathcal L,\eta)$ is
+\[
+ \left(\eta(t_\sigma)^{-1}\,T^d\prod_{(k,\rho)\in\mathcal L}Y_{k,\rho}\right)_{\sigma\in\Gamma}.
+\]
+Equal signatures yield proportional rows; distinct monomials lie in separate coordinates. Within a monomial, distinct $\eta$ give independent character vectors because $\Gamma\to H$ is surjective. This proves the count. Without (V) the formal polynomial rank computation still holds; evaluation may then only lower the rank, proving the unconditional upper bound.
+\end{proof}
+
+\begin{corollary}[Denominators need not be coprime]
+For a fixed weight $k\ge2$ and positive $q_1,\ldots,q_s$, let $V_k(q)$ be the $\Q$-span of $X_{k,q,a}$ over $U_q$. Under \textup{(V)},
+\[
+ \dim_\Q\sum_{j=1}^s V_k(q_j)=
+ \sum_{\varnothing\ne J\subseteq\{1,\dots,s\}}(-1)^{|J|+1}
+ \varphi\big(\gcd_{j\in J}q_j\big).
+\]
+For several different weights these ranks add, and adjoining $1$ increases the result by one.
+\end{corollary}
+\begin{proof}
+For one weight and $K=\Q$ the two parity sectors together label exactly the characters of $U_N$ factoring through at least one $U_{q_j}$. A character factors through every $q_j$ in a sublist precisely when its conductor divides their gcd. Apply inclusion--exclusion. Distinct weights have disjoint one-factor signatures, and the empty signature is absent.
+\end{proof}
+
+\section{An exact full-rank criterion}
+Take a single block with every $q_i>2$. Set $G=\prod_i U_{q_i}$ and let $\Delta(H)$ denote the image of $H$ in $G$. For a set $J$ of indices let $s_J\in G$ have entry $-1$ on $J$ and $1$ elsewhere. Let $S$ be generated by the individual $s_{\{i\}}$ for even $k_i$, and by the simultaneous $s_{\{i:k_i=w\}}$ for each odd weight $w$.
+
+\begin{theorem}\label{crit}
+Under \textup{(V)} the block is linearly independent over $K$ if and only if both conditions hold:
+\begin{enumerate}
+ \item $\gcd(q_i,q_j)\le2$ whenever $i\ne j$ and $k_i=k_j$ is even;
+ \item $\Delta(H)S=G$.
+\end{enumerate}
+The necessity is unconditional.
+\end{theorem}
+\begin{proof}
+If the first condition fails, choose an odd character of the common gcd (characters separate $-1$ from $1$), inflate it to either of the two slots of equal even weight, and put the principal character in the other slot. Exchanging them preserves the signature.
+
+If the second condition fails, there is a nontrivial tuple $\lambda=(\lambda_i)\in\widehat G$ trivial on $\Delta(H)S$. For every even-weight slot $\lambda_i$ is even. In each odd weight group the number of odd $\lambda_i$ is even. Construct two character tuples with the same signature. At each slot with $\lambda_i$ even choose any critical $\chi_i'$ and put $\chi_i=\lambda_i\chi_i'$; both are critical. This is possible since $q_i>2$. Within each odd weight group split the slots with odd $\lambda_i$ into two equal sets. Use $(\chi_i,\chi_i')=(\lambda_i,\id)$ on the first, and $(\id,\lambda_i^{-1})$ on the second. Then the noncritical entries in these slots have conductor one with matching multiplicities. Critical weight sums match as well. The quotient of critical products on $H$ is $\prod_i\lambda_i|_H=1$. These tuples are distinct, so the rank upper bound proves necessity.
+
+Conversely, suppose two tuples have the same signature and define $\lambda_i=\chi_i/\chi_i'$. The products of the noncritical characters on $H$ coincide by equality of the multisets of primitive labels. The critical products also coincide, so $\lambda$ is trivial on $\Delta(H)$. At any even weight every noncritical character is odd and has conductor $>2$. The first condition forces its label into a unique slot of that weight. Hence each even-weight slot is critical in both tuples or noncritical in both, and $\lambda_i$ is even there. At each odd weight the number of critical slots agrees by equality of the noncritical label counts; thus the product of the $\lambda_i(-1)$ in that weight group is $1$. This proves triviality on $S$, hence on $G$. The tuples are equal, proving sufficiency.
+\end{proof}
+
+\paragraph{A boundary check.}
+Take $K=\Q$ and two copies of $(k,q)=(2,12)$. There are only four reduced residues. By symmetry the sixteen products span at most $\binom{5}{2}=10$ dimensions, an unconditional bound. The literal statement of \cite[Theorem~2.3]{Ham}, without pairwise coprimality, would give $\varphi(144)/4=12$. The opening of Section~2 gives no such standing hypothesis. The proof invokes Theorem~2.1, which does require pairwise coprimality, and \cite[Theorem~15]{GKP} explicitly uses that hypothesis. This is not a counterexample to Conjecture~5.2. Theorem~\ref{main} gives the exact dimension $2+4+3=9$: two critical-product characters, four mixed signatures and three unordered pairs of noncritical labels.
+
+\section{Optional quantitative consequence}
+Use also the integer-vector subspace theorem for curve periods \cite{OAI}: for $n\ge2$ independent linear forms in $n$ variables with coefficients in the field $\mathcal P$ generated over $\A$ by iterated integrals on smooth affine curves along piecewise $C^1$ paths with algebraic endpoints, the nonzero integer vectors $x$ with product of absolute values at most $\|x\|_\infty^{-\epsilon}$ lie in finitely many proper rational subspaces, for every $\epsilon>0$. This is the case with no finite places.
+
+Every $X_{k,q,a}$ belongs to $\mathcal P$. First, $\Li_1(-1)=\int_0^{-1}dt/(1-t)=-\log 2$ is a period on the smooth affine curve $\mathbb A^1\setminus\{1\}$, which contains both endpoints. Only now change curves: from $-1$ to any root of unity $z\ne1$ integrate along the unit circle avoiding $1$ on $\mathbb P^1\setminus\{0,1,\infty\}$. The recurrences $d\Li_1=dt/(1-t)$ and $d\Li_j=\Li_{j-1}\,dt/t$ express $\Li_k(z)-\Li_k(-1)$ as a combination of iterated integrals and lower-order initial values. The paths stay on the branch continued from the disk. For $k\ge2$ and $\omega=\xi_3$, the sum of the differences for $\omega,\omega^2$ equals
+\[
+ (1+3^{1-k}-2^{2-k})\zeta(k).
+\]
+This follows by grouping the series, using $\Li_k(-1)=(2^{1-k}-1)\zeta(k)$. The coefficient is positive. Induction therefore supplies $\zeta(k)$, $\Li_k(-1)$ and all the desired polylogarithms. An additive Fourier filter now gives $X_{k,q,a}\in\mathcal P$.
+
+Adjoin $1$ to a union of real blocks. Choose $1,\alpha_1,\ldots,\alpha_d$ as a rational basis from the augmented family, $d\ge1$, whose size is given by Theorem~\ref{main}. Then
+\[
+ \begin{aligned}
+ \min_{0<\|(a_0,\ldots,a_d)\|_\infty\le X}
+ |a_0+\textstyle\sum_j a_j\alpha_j|&=X^{-d+o(1)},\\
+ \min_{1\le b\le X}\max_j\|b\alpha_j\|_{\Z}&=X^{-1/d+o(1)}
+ \qquad (X\to\infty),
+ \end{aligned}
+\]
+where variables are integers and $\|\cdot\|_{\Z}$ means distance to the nearest integer.
+
+For the first lower bound, more generally let $L$ have $n$ rationally independent coefficients in $\mathcal P$. The inequality $|L(x)|\le\|x\|_\infty^{-(n-1)-\epsilon}$ has finitely many integer solutions other than zero. Complete $L$ to $n$ independent forms by coordinate forms and apply the stated subspace theorem. On each proper rational subspace of dimension $m$ use an integral basis of its integer lattice. The restricted coefficients are still rationally independent and the two heights are comparable, so at large height the inequality implies the analogous one in $m$ variables with $\epsilon/2$. Induct, the one-dimensional case being immediate.
+
+For the second lower bound apply the theorem to $b,b\alpha_j-p_j$ for nearest integers $p_j$. If the error were at most $b^{-1/d-\epsilon}$ infinitely often, the product would be at most $b^{-d\epsilon}$ and the vector norm comparable to $b$. A fixed proper rational subspace would contain infinitely many such vectors. Dividing by $b$ and taking a limit would put $(1,\alpha_1,\dots,\alpha_d)$ in its real span, impossible. The matching upper bounds are Dirichlet pigeonhole arguments: compare fractional parts of $\sum a_j\alpha_j$ on an integer box of side $cX$ with $c$ small enough to keep the integer part within the height bound, or compare the fractional parts of $b(\alpha_1,\ldots,\alpha_d)$ for $b=0,1,\ldots,\lfloor X\rfloor$ (including zero) in a unit cube partitioned into $\lfloor X^{1/d}\rfloor^d$ cells. The difference of two indices in one cell gives a denominator between $1$ and $\lfloor X\rfloor$.
+
+\section*{Audit trail}
+The accompanying Python script counts signatures and separately reduces the conjugate polynomial matrices at split primes, \emph{before} the variable permutation and multiplicative Fourier transform. It also checks Theorem~\ref{crit} by finite group operations. This tests the finite algebra, not (V). The accompanying Lean~4 project verifies Theorems~\ref{main} and~\ref{crit} and both assertions of Corollary~\ref{two} from two explicit inputs: \texttt{DirichletOver F1} and $\tau\in F_1$. It uses the upstream Dirichlet statement directly, rather than redoing the passage from \textup{(V)}. The upper bound, necessity and the counterexample need neither input. The project does not rebuild the full upstream proof or formalize Section~6. Neither a literature search nor a formal declaration establishes priority. The October 2026 update of \cite{LL} describes the state before the December release; \cite{X} already uses the general noncritical Dirichlet input.
+
+\small\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{GMR} S.~Gun, M.~R.~Murty and P.~Rath,
+\href{https://doi.org/10.4153/CJM-2011-034-2}{On a conjecture of Chowla and Milnor},
+Canad. J. Math. \textbf{63} (2011), 1328--1344, especially p.~1342.
+\bibitem{Ham} Y.~Hamahata,
+\href{https://doi.org/10.2206/kyushujm.74.429}{Okada's theorem and multiple Dirichlet series},
+Kyushu J. Math. \textbf{74} (2020), 429--439, pp.~432, 434, 438.
+\bibitem{GKP} S.~Gun, N.~Kandhil and P.~Philippon,
+\href{https://arxiv.org/abs/2212.00366}{On linear independence of Dirichlet $L$ values},
+J. Number Theory \textbf{244} (2023), Definition~14, Theorems~15--17.
+\bibitem{LL} L.~Lai and J.~Li,
+\href{https://arxiv.org/abs/2505.12687v3}{A partial result towards the Chowla--Milnor conjecture}, v3, 22 October 2026, pp.~1--2.
+\bibitem{OAI} OpenAI,
+\href{https://github.com/openai/math/blob/\sha/lean/docs/382.md}{Arithmetic tensor geometry, periods and transcendence}, release version \texttt{0a7d702ba75d}, December 2026. Relevant Lean source files:
+\oairef{MixedTate/Dirichlet/Velocity}{Velocity},
+\oairef{MixedTate/Dirichlet/Index}{Index},
+\oairef{MixedTate/Dirichlet/Over}{Over},
+\oairef{MixedTate/Dirichlet/Proof}{Proof},
+\oairef{MixedTate/OverOne}{OverOne},
+\oairef{MixedTate/OneKummer}{OneKummer},
+\oairef{Proofs/CommonPeriodFields}{CommonPeriodFields} (lines 403--416 and 430--435),
+\oairef{CurvePeriods/ApproximationAndSubspace}{ApproximationAndSubspace} (lines 184--200).
+\bibitem{X} L.~Xiang, \href{https://arxiv.org/abs/2612.21001}{Joint algebraic independence of Gamma values, prime logarithms, odd zeta and even beta values}, December 2026, Input~4.4.
+\end{thebibliography}
+\end{document}

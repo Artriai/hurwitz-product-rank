@@ -1,0 +1,17 @@
+blocks=[(), ((3, 2),)]; H=all; rows=2; rank=2; split prime=100003
+blocks=[(), ((2, 12),)]; H=all; rows=5; rank=5; split prime=100057
+blocks=[((2, 5),), ((2, 10),), ((2, 15),)]; H=all; rows=16; rank=8; split prime=100801
+blocks=[((3, 3), (3, 5))]; H=all; rows=8; rank=8; split prime=100801
+blocks=[((2, 12), (2, 12))]; H=all; rows=16; rank=9; split prime=100057
+blocks=[((2, 3), (2, 3))]; H=all; rows=4; rank=3; split prime=100003
+blocks=[((3, 3), (3, 3))]; H=all; rows=4; rank=3; split prime=100003
+blocks=[((2, 3), (4, 3))]; H=(1,); rows=4; rank=4; split prime=100003
+blocks=[((2, 5), (4, 5))]; H=all; rows=16; rank=14; split prime=100361
+blocks=[((2, 5),)]; H=(1,); rows=4; rank=3; split prime=100361
+blocks=[((2, 5),)]; H=(1, 4); rows=4; rank=3; split prime=100361
+blocks=[((3, 3), (3, 5), (2, 15))]; H=all; rows=64; rank=52; split prime=100801
+blocks=[((3, 3), (3, 5), (2, 7))]; H=all; rows=48; rank=48; split prime=100801
+blocks=[((2, 3), (3, 4)), ((3, 4), (2, 3)), ((5, 12),), ()]; H=all; rows=13; rank=8; split prime=100057
+PASS: 402 finite rank checks.
+PASS: 3483 further three-factor full-rank criterion checks.
+The finite checks do not test the upstream transcendence theorem.

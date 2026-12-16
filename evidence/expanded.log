@@ -1,0 +1,1085 @@
+HurwitzRank.tau_transcendental : @Transcendental.{0, 0}
+  (@Subtype.{1} Complex fun (x : Complex) =>
+    @Membership.mem.{0, 0} Complex
+      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+          Complex.instCharZero))
+      (@SetLike.instMembership.{0, 0}
+        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero))
+        Complex
+        (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)))
+      OAI.NumberTheory.Transcendence.qbar x)
+  Complex
+  (@Field.toCommRing.{0}
+    (@Subtype.{1} Complex fun (x : Complex) =>
+      @Membership.mem.{0, 0} Complex
+        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero))
+        (@SetLike.instMembership.{0, 0}
+          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero))
+          Complex
+          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)))
+        OAI.NumberTheory.Transcendence.qbar x)
+    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+        Complex.instCharZero)
+      OAI.NumberTheory.Transcendence.qbar))
+  Complex.instRing
+  (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+    OAI.NumberTheory.Transcendence.qbar Complex (@Ring.toSemiring.{0} Complex Complex.instRing)
+    (@Algebra.id.{0} Complex
+      (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField))))
+  OAI.NumberTheory.Transcendence.tatePeriod
+HurwitzRank.rank_upper_bound : ∀ (K : Type) [inst : Field.{0} K] [@NumberField.{0} K inst]
+  [inst_2 :
+    @Algebra.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)) Complex.instSemiring]
+  {B : Type} [Fintype.{0} B] {I : B → Type} [inst_4 : (b : B) → Fintype.{0} (I b)] (q k : (b : B) → I b → Nat)
+  [inst_5 : ∀ (b : B) (i : I b), @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) (q b i)]
+  (hk :
+    ∀ (b : B) (i : I b),
+      @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (k b i)),
+  @LE.le.{0} Nat instLENat
+    (@Module.finrank.{0, 0} K
+      (@Subtype.{1} Complex fun (x : Complex) =>
+        @Membership.mem.{0, 0} Complex
+          (@Submodule.{0, 0} K Complex
+            (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+            Complex.instAddCommMonoid
+            (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+              Complex.instSemiring inst_2))
+          (@SetLike.instMembership.{0, 0}
+            (@Submodule.{0, 0} K Complex
+              (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+              Complex.instAddCommMonoid
+              (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+                Complex.instSemiring inst_2))
+            Complex
+            (@Submodule.setLike.{0, 0} K Complex
+              (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+              Complex.instAddCommMonoid
+              (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+                Complex.instSemiring inst_2)))
+          (@Submodule.span.{0, 0} K Complex
+            (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+            Complex.instAddCommMonoid
+            (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+              Complex.instSemiring inst_2)
+            (@Set.range.{0, 1} Complex (@HurwitzRank.Rows B I q) (@HurwitzRank.values B I inst_4 q k inst_5)))
+          x)
+      (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+      (@Submodule.addCommMonoid.{0, 0} K Complex
+        (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+        Complex.instAddCommMonoid
+        (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+          Complex.instSemiring inst_2)
+        (@Submodule.span.{0, 0} K Complex
+          (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+          Complex.instAddCommMonoid
+          (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+            Complex.instSemiring inst_2)
+          (@Set.range.{0, 1} Complex (@HurwitzRank.Rows B I q) (@HurwitzRank.values B I inst_4 q k inst_5))))
+      (@Submodule.module.{0, 0} K Complex
+        (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+        Complex.instAddCommMonoid
+        (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+          Complex.instSemiring inst_2)
+        (@Submodule.span.{0, 0} K Complex
+          (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+          Complex.instAddCommMonoid
+          (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+            Complex.instSemiring inst_2)
+          (@Set.range.{0, 1} Complex (@HurwitzRank.Rows B I q) (@HurwitzRank.values B I inst_4 q k inst_5)))))
+    (Nat.card.{0}
+      (@Set.Elem.{0} (@HurwitzRank.Signature K inst inst_2)
+        (@Set.range.{0, 1} (@HurwitzRank.Signature K inst inst_2) (@HurwitzRank.Chars B I q)
+          (@HurwitzRank.signatures K inst inst_2 B I inst_4 q k inst_5 hk))))
+HurwitzRank.theorem1 : ∀ (K : Type) [inst : Field.{0} K] [@NumberField.{0} K inst]
+  [inst_2 :
+    @Algebra.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)) Complex.instSemiring]
+  {B : Type} [Fintype.{0} B] {I : B → Type} [inst_4 : (b : B) → Fintype.{0} (I b)] (q k : (b : B) → I b → Nat)
+  [inst_5 : ∀ (b : B) (i : I b), @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) (q b i)]
+  (hd : OAI.NumberTheory.Transcendence.MixedTate.DirichletOver OAI.NumberTheory.Transcendence.MixedTate.F1)
+  (hτ :
+    @Membership.mem.{0, 0} Complex
+      (@IntermediateField.{0, 0}
+        (@Subtype.{1} Complex fun (x : Complex) =>
+          @Membership.mem.{0, 0} Complex
+            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero))
+            (@SetLike.instMembership.{0, 0}
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              Complex
+              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)))
+            OAI.NumberTheory.Transcendence.qbar x)
+        Complex
+        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          OAI.NumberTheory.Transcendence.qbar)
+        Complex.instField
+        (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          OAI.NumberTheory.Transcendence.qbar Complex
+          (@CommSemiring.toSemiring.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+          (@Algebra.id.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))))
+      (@SetLike.instMembership.{0, 0}
+        (@IntermediateField.{0, 0}
+          (@Subtype.{1} Complex fun (x : Complex) =>
+            @Membership.mem.{0, 0} Complex
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              (@SetLike.instMembership.{0, 0}
+                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+                Complex
+                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)))
+              OAI.NumberTheory.Transcendence.qbar x)
+          Complex
+          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar)
+          Complex.instField
+          (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar Complex
+            (@CommSemiring.toSemiring.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+            (@Algebra.id.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))))
+        Complex
+        (@IntermediateField.instSetLike.{0, 0}
+          (@Subtype.{1} Complex fun (x : Complex) =>
+            @Membership.mem.{0, 0} Complex
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              (@SetLike.instMembership.{0, 0}
+                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+                Complex
+                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)))
+              OAI.NumberTheory.Transcendence.qbar x)
+          Complex
+          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar)
+          Complex.instField
+          (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar Complex
+            (@CommSemiring.toSemiring.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+            (@Algebra.id.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField))))))
+      OAI.NumberTheory.Transcendence.MixedTate.F1 OAI.NumberTheory.Transcendence.tatePeriod)
+  (hk :
+    ∀ (b : B) (i : I b),
+      @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (k b i)),
+  @Eq.{1} Nat
+    (@Module.finrank.{0, 0} K
+      (@Subtype.{1} Complex fun (x : Complex) =>
+        @Membership.mem.{0, 0} Complex
+          (@Submodule.{0, 0} K Complex
+            (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+            Complex.instAddCommMonoid
+            (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+              Complex.instSemiring inst_2))
+          (@SetLike.instMembership.{0, 0}
+            (@Submodule.{0, 0} K Complex
+              (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+              Complex.instAddCommMonoid
+              (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+                Complex.instSemiring inst_2))
+            Complex
+            (@Submodule.setLike.{0, 0} K Complex
+              (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+              Complex.instAddCommMonoid
+              (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+                Complex.instSemiring inst_2)))
+          (@Submodule.span.{0, 0} K Complex
+            (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+            Complex.instAddCommMonoid
+            (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+              Complex.instSemiring inst_2)
+            (@Set.range.{0, 1} Complex (@HurwitzRank.Rows B I q) (@HurwitzRank.values B I inst_4 q k inst_5)))
+          x)
+      (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+      (@Submodule.addCommMonoid.{0, 0} K Complex
+        (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+        Complex.instAddCommMonoid
+        (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+          Complex.instSemiring inst_2)
+        (@Submodule.span.{0, 0} K Complex
+          (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+          Complex.instAddCommMonoid
+          (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+            Complex.instSemiring inst_2)
+          (@Set.range.{0, 1} Complex (@HurwitzRank.Rows B I q) (@HurwitzRank.values B I inst_4 q k inst_5))))
+      (@Submodule.module.{0, 0} K Complex
+        (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+        Complex.instAddCommMonoid
+        (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+          Complex.instSemiring inst_2)
+        (@Submodule.span.{0, 0} K Complex
+          (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+          Complex.instAddCommMonoid
+          (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+            Complex.instSemiring inst_2)
+          (@Set.range.{0, 1} Complex (@HurwitzRank.Rows B I q) (@HurwitzRank.values B I inst_4 q k inst_5)))))
+    (Nat.card.{0}
+      (@Set.Elem.{0} (@HurwitzRank.Signature K inst inst_2)
+        (@Set.range.{0, 1} (@HurwitzRank.Signature K inst inst_2) (@HurwitzRank.Chars B I q)
+          (@HurwitzRank.signatures K inst inst_2 B I inst_4 q k inst_5 hk))))
+HurwitzRank.strong_chowla_milnor : ∀
+  (hd : OAI.NumberTheory.Transcendence.MixedTate.DirichletOver OAI.NumberTheory.Transcendence.MixedTate.F1)
+  (hτ :
+    @Membership.mem.{0, 0} Complex
+      (@IntermediateField.{0, 0}
+        (@Subtype.{1} Complex fun (x : Complex) =>
+          @Membership.mem.{0, 0} Complex
+            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero))
+            (@SetLike.instMembership.{0, 0}
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              Complex
+              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)))
+            OAI.NumberTheory.Transcendence.qbar x)
+        Complex
+        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          OAI.NumberTheory.Transcendence.qbar)
+        Complex.instField
+        (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          OAI.NumberTheory.Transcendence.qbar Complex
+          (@CommSemiring.toSemiring.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+          (@Algebra.id.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))))
+      (@SetLike.instMembership.{0, 0}
+        (@IntermediateField.{0, 0}
+          (@Subtype.{1} Complex fun (x : Complex) =>
+            @Membership.mem.{0, 0} Complex
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              (@SetLike.instMembership.{0, 0}
+                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+                Complex
+                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)))
+              OAI.NumberTheory.Transcendence.qbar x)
+          Complex
+          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar)
+          Complex.instField
+          (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar Complex
+            (@CommSemiring.toSemiring.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+            (@Algebra.id.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))))
+        Complex
+        (@IntermediateField.instSetLike.{0, 0}
+          (@Subtype.{1} Complex fun (x : Complex) =>
+            @Membership.mem.{0, 0} Complex
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              (@SetLike.instMembership.{0, 0}
+                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+                Complex
+                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)))
+              OAI.NumberTheory.Transcendence.qbar x)
+          Complex
+          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar)
+          Complex.instField
+          (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar Complex
+            (@CommSemiring.toSemiring.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+            (@Algebra.id.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField))))))
+      OAI.NumberTheory.Transcendence.MixedTate.F1 OAI.NumberTheory.Transcendence.tatePeriod)
+  {p n : Nat} (hp : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) p)
+  (hn : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n),
+  @LinearIndependent.{0, 0, 0} (Option.{0} (HurwitzRank.U p)) Rat Complex
+    (fun (a : Option.{0} (HurwitzRank.U p)) =>
+      @Option.elim.{0, 1} (HurwitzRank.U p) Complex a
+        (@OfNat.ofNat.{0} Complex (nat_lit 1) (@One.toOfNat1.{0} Complex Complex.instOne)) fun (u : HurwitzRank.U p) =>
+        HurwitzZeta.hurwitzZeta
+          (@QuotientAddGroup.mk.{0} Real (@AddCommGroup.toAddGroup.{0} Real Real.instAddCommGroup)
+            (@AddSubgroup.zmultiples.{0} Real (@AddCommGroup.toAddGroup.{0} Real Real.instAddCommGroup)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+            (@HurwitzRank.arg p u))
+          (@Nat.cast.{0} Complex Complex.instNatCast n))
+    Rat.semiring Complex.instAddCommMonoid
+    (@NormedSpace.toModule.{0, 0} Rat Complex Rat.instNormedField
+      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+              (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))
+      (@NormedAlgebra.toNormedSpace.{0, 0} Rat Complex Rat.instNormedField
+        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+            (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))
+        (@normedAlgebraRat.{0} Complex (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField)
+          Complex.instCharZero (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike))))
+@HurwitzRank.hamahata_5_2 : ∀ {K : Type} [inst : Field.{0} K] [@NumberField.{0} K inst]
+  [inst_2 :
+    @Algebra.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)) Complex.instSemiring]
+  {ι : Type} [inst_3 : Fintype.{0} ι] {q m : ι → Nat}
+  (hd : OAI.NumberTheory.Transcendence.MixedTate.DirichletOver OAI.NumberTheory.Transcendence.MixedTate.F1)
+  (hτ :
+    @Membership.mem.{0, 0} Complex
+      (@IntermediateField.{0, 0}
+        (@Subtype.{1} Complex fun (x : Complex) =>
+          @Membership.mem.{0, 0} Complex
+            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero))
+            (@SetLike.instMembership.{0, 0}
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              Complex
+              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)))
+            OAI.NumberTheory.Transcendence.qbar x)
+        Complex
+        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          OAI.NumberTheory.Transcendence.qbar)
+        Complex.instField
+        (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          OAI.NumberTheory.Transcendence.qbar Complex
+          (@CommSemiring.toSemiring.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+          (@Algebra.id.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))))
+      (@SetLike.instMembership.{0, 0}
+        (@IntermediateField.{0, 0}
+          (@Subtype.{1} Complex fun (x : Complex) =>
+            @Membership.mem.{0, 0} Complex
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              (@SetLike.instMembership.{0, 0}
+                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+                Complex
+                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)))
+              OAI.NumberTheory.Transcendence.qbar x)
+          Complex
+          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar)
+          Complex.instField
+          (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar Complex
+            (@CommSemiring.toSemiring.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+            (@Algebra.id.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))))
+        Complex
+        (@IntermediateField.instSetLike.{0, 0}
+          (@Subtype.{1} Complex fun (x : Complex) =>
+            @Membership.mem.{0, 0} Complex
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              (@SetLike.instMembership.{0, 0}
+                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+                Complex
+                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)))
+              OAI.NumberTheory.Transcendence.qbar x)
+          Complex
+          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar)
+          Complex.instField
+          (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar Complex
+            (@CommSemiring.toSemiring.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+            (@Algebra.id.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField))))))
+      OAI.NumberTheory.Transcendence.MixedTate.F1 OAI.NumberTheory.Transcendence.tatePeriod)
+  (hp : ∀ (i : ι), @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (q i))
+  (hq : @Pairwise.{0} ι fun (i j : ι) => Nat.Coprime (q i) (q j))
+  (hK :
+    @Irreducible.{0}
+      (@Polynomial.{0} K (@Ring.toSemiring.{0} K (@DivisionRing.toRing.{0} K (@Field.toDivisionRing.{0} K inst))))
+      (@Semiring.toMonoid.{0}
+        (@Polynomial.{0} K (@Ring.toSemiring.{0} K (@DivisionRing.toRing.{0} K (@Field.toDivisionRing.{0} K inst))))
+        (@Polynomial.semiring.{0} K
+          (@Ring.toSemiring.{0} K (@DivisionRing.toRing.{0} K (@Field.toDivisionRing.{0} K inst)))))
+      (@Polynomial.cyclotomic.{0}
+        (@Finset.prod.{0, 0} ι Nat Nat.instCommMonoid (@Finset.univ.{0} ι inst_3) fun (i : ι) => q i) K
+        (@DivisionRing.toRing.{0} K (@Field.toDivisionRing.{0} K inst))))
+  (hm : ∀ (i : ι), @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (m i)),
+  @LinearIndependent.{0, 0, 0} (@HurwitzRank.Grid ι q) K Complex
+    (fun (a : @HurwitzRank.Grid ι q) =>
+      @Finset.prod.{0, 0} ι Complex (@CommRing.toCommMonoid.{0} Complex Complex.commRing) (@Finset.univ.{0} ι inst_3)
+        fun (i : ι) =>
+        Complex.ofReal
+          (@iteratedDeriv.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+            Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            (m i) HurwitzRank.psi (@HurwitzRank.arg (q i) (a i))))
+    (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+    Complex.instAddCommMonoid
+    (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+      Complex.instSemiring inst_2)
+@HurwitzRank.strong_hamahata : ∀ {K : Type} [inst : Field.{0} K] [@NumberField.{0} K inst]
+  [inst_2 :
+    @Algebra.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)) Complex.instSemiring]
+  {ι : Type} [inst_3 : Fintype.{0} ι] {q m : ι → Nat} [Nonempty.{1} ι]
+  (hd : OAI.NumberTheory.Transcendence.MixedTate.DirichletOver OAI.NumberTheory.Transcendence.MixedTate.F1)
+  (hτ :
+    @Membership.mem.{0, 0} Complex
+      (@IntermediateField.{0, 0}
+        (@Subtype.{1} Complex fun (x : Complex) =>
+          @Membership.mem.{0, 0} Complex
+            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero))
+            (@SetLike.instMembership.{0, 0}
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              Complex
+              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)))
+            OAI.NumberTheory.Transcendence.qbar x)
+        Complex
+        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          OAI.NumberTheory.Transcendence.qbar)
+        Complex.instField
+        (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          OAI.NumberTheory.Transcendence.qbar Complex
+          (@CommSemiring.toSemiring.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+          (@Algebra.id.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))))
+      (@SetLike.instMembership.{0, 0}
+        (@IntermediateField.{0, 0}
+          (@Subtype.{1} Complex fun (x : Complex) =>
+            @Membership.mem.{0, 0} Complex
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              (@SetLike.instMembership.{0, 0}
+                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+                Complex
+                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)))
+              OAI.NumberTheory.Transcendence.qbar x)
+          Complex
+          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar)
+          Complex.instField
+          (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar Complex
+            (@CommSemiring.toSemiring.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+            (@Algebra.id.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))))
+        Complex
+        (@IntermediateField.instSetLike.{0, 0}
+          (@Subtype.{1} Complex fun (x : Complex) =>
+            @Membership.mem.{0, 0} Complex
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              (@SetLike.instMembership.{0, 0}
+                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+                Complex
+                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)))
+              OAI.NumberTheory.Transcendence.qbar x)
+          Complex
+          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar)
+          Complex.instField
+          (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar Complex
+            (@CommSemiring.toSemiring.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+            (@Algebra.id.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField))))))
+      OAI.NumberTheory.Transcendence.MixedTate.F1 OAI.NumberTheory.Transcendence.tatePeriod)
+  (hp : ∀ (i : ι), @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (q i))
+  (hq : @Pairwise.{0} ι fun (i j : ι) => Nat.Coprime (q i) (q j))
+  (hK :
+    @Irreducible.{0}
+      (@Polynomial.{0} K (@Ring.toSemiring.{0} K (@DivisionRing.toRing.{0} K (@Field.toDivisionRing.{0} K inst))))
+      (@Semiring.toMonoid.{0}
+        (@Polynomial.{0} K (@Ring.toSemiring.{0} K (@DivisionRing.toRing.{0} K (@Field.toDivisionRing.{0} K inst))))
+        (@Polynomial.semiring.{0} K
+          (@Ring.toSemiring.{0} K (@DivisionRing.toRing.{0} K (@Field.toDivisionRing.{0} K inst)))))
+      (@Polynomial.cyclotomic.{0}
+        (@Finset.prod.{0, 0} ι Nat Nat.instCommMonoid (@Finset.univ.{0} ι inst_3) fun (i : ι) => q i) K
+        (@DivisionRing.toRing.{0} K (@Field.toDivisionRing.{0} K inst))))
+  (hm : ∀ (i : ι), @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (m i)),
+  @LinearIndependent.{0, 0, 0} (Option.{0} (@HurwitzRank.Grid ι q)) K Complex
+    (fun (a : Option.{0} (@HurwitzRank.Grid ι q)) =>
+      @Option.elim.{0, 1} (@HurwitzRank.Grid ι q) Complex a
+        (@OfNat.ofNat.{0} Complex (nat_lit 1) (@One.toOfNat1.{0} Complex Complex.instOne))
+        (@HurwitzRank.psiProduct ι inst_3 q m))
+    (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+    Complex.instAddCommMonoid
+    (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+      Complex.instSemiring inst_2)
+HurwitzRank.hamahata_2_3_counterexample : And
+  (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+  (And
+    (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+    (And
+      (@Irreducible.{0}
+        (@Polynomial.{0} Rat (@Ring.toSemiring.{0} Rat (@DivisionRing.toRing.{0} Rat Rat.instDivisionRing)))
+        (@Semiring.toMonoid.{0}
+          (@Polynomial.{0} Rat (@Ring.toSemiring.{0} Rat (@DivisionRing.toRing.{0} Rat Rat.instDivisionRing)))
+          (@Polynomial.semiring.{0} Rat (@Ring.toSemiring.{0} Rat (@DivisionRing.toRing.{0} Rat Rat.instDivisionRing))))
+        (@Polynomial.cyclotomic.{0}
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+          Rat (@DivisionRing.toRing.{0} Rat Rat.instDivisionRing)))
+      (And
+        (@LE.le.{0} Nat instLENat
+          (@Module.finrank.{0, 0} Rat
+            (@Subtype.{1} Complex fun (x : Complex) =>
+              @Membership.mem.{0, 0} Complex
+                (@Submodule.{0, 0} Rat Complex Rat.semiring Complex.instAddCommMonoid
+                  (@NormedSpace.toModule.{0, 0} Rat Complex Rat.instNormedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))
+                    (@NormedAlgebra.toNormedSpace.{0, 0} Rat Complex Rat.instNormedField
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))
+                      (@normedAlgebraRat.{0} Complex
+                        (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField) Complex.instCharZero
+                        (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike)))))
+                (@SetLike.instMembership.{0, 0}
+                  (@Submodule.{0, 0} Rat Complex Rat.semiring Complex.instAddCommMonoid
+                    (@NormedSpace.toModule.{0, 0} Rat Complex Rat.instNormedField
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))
+                      (@NormedAlgebra.toNormedSpace.{0, 0} Rat Complex Rat.instNormedField
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))
+                        (@normedAlgebraRat.{0} Complex
+                          (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField) Complex.instCharZero
+                          (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike)))))
+                  Complex
+                  (@Submodule.setLike.{0, 0} Rat Complex Rat.semiring Complex.instAddCommMonoid
+                    (@NormedSpace.toModule.{0, 0} Rat Complex Rat.instNormedField
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))
+                      (@NormedAlgebra.toNormedSpace.{0, 0} Rat Complex Rat.instNormedField
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))
+                        (@normedAlgebraRat.{0} Complex
+                          (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField) Complex.instCharZero
+                          (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike))))))
+                (@Submodule.span.{0, 0} Rat Complex Rat.semiring Complex.instAddCommMonoid
+                  (@NormedSpace.toModule.{0, 0} Rat Complex Rat.instNormedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))
+                    (@NormedAlgebra.toNormedSpace.{0, 0} Rat Complex Rat.instNormedField
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))
+                      (@normedAlgebraRat.{0} Complex
+                        (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField) Complex.instCharZero
+                        (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike))))
+                  (@Set.range.{0, 1} Complex
+                    (Prod.{0, 0} (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+                      (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))))
+                    fun
+                      (p :
+                        Prod.{0, 0} (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+                          (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))) =>
+                    @HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+                      (@HurwitzRank.X (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))
+                        (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11))))
+                        (@Prod.fst.{0, 0}
+                          (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+                          (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))) p))
+                      (@HurwitzRank.X (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))
+                        (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11))))
+                        (@Prod.snd.{0, 0}
+                          (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+                          (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))) p))))
+                x)
+            Rat.semiring
+            (@Submodule.addCommMonoid.{0, 0} Rat Complex Rat.semiring Complex.instAddCommMonoid
+              (@NormedSpace.toModule.{0, 0} Rat Complex Rat.instNormedField
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))
+                (@NormedAlgebra.toNormedSpace.{0, 0} Rat Complex Rat.instNormedField
+                  (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                      (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))
+                  (@normedAlgebraRat.{0} Complex (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField)
+                    Complex.instCharZero (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike))))
+              (@Submodule.span.{0, 0} Rat Complex Rat.semiring Complex.instAddCommMonoid
+                (@NormedSpace.toModule.{0, 0} Rat Complex Rat.instNormedField
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))
+                  (@NormedAlgebra.toNormedSpace.{0, 0} Rat Complex Rat.instNormedField
+                    (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))
+                    (@normedAlgebraRat.{0} Complex
+                      (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField) Complex.instCharZero
+                      (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike))))
+                (@Set.range.{0, 1} Complex
+                  (Prod.{0, 0} (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+                    (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))))
+                  fun
+                    (p :
+                      Prod.{0, 0} (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+                        (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))) =>
+                  @HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+                    (@HurwitzRank.X (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))
+                      (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11))))
+                      (@Prod.fst.{0, 0} (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+                        (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))) p))
+                    (@HurwitzRank.X (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))
+                      (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11))))
+                      (@Prod.snd.{0, 0} (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+                        (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))) p)))))
+            (@Submodule.module.{0, 0} Rat Complex Rat.semiring Complex.instAddCommMonoid
+              (@NormedSpace.toModule.{0, 0} Rat Complex Rat.instNormedField
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))
+                (@NormedAlgebra.toNormedSpace.{0, 0} Rat Complex Rat.instNormedField
+                  (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                      (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))
+                  (@normedAlgebraRat.{0} Complex (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField)
+                    Complex.instCharZero (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike))))
+              (@Submodule.span.{0, 0} Rat Complex Rat.semiring Complex.instAddCommMonoid
+                (@NormedSpace.toModule.{0, 0} Rat Complex Rat.instNormedField
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))
+                  (@NormedAlgebra.toNormedSpace.{0, 0} Rat Complex Rat.instNormedField
+                    (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))
+                    (@normedAlgebraRat.{0} Complex
+                      (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField) Complex.instCharZero
+                      (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike))))
+                (@Set.range.{0, 1} Complex
+                  (Prod.{0, 0} (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+                    (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))))
+                  fun
+                    (p :
+                      Prod.{0, 0} (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+                        (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))) =>
+                  @HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+                    (@HurwitzRank.X (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))
+                      (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11))))
+                      (@Prod.fst.{0, 0} (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+                        (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))) p))
+                    (@HurwitzRank.X (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))
+                      (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11))))
+                      (@Prod.snd.{0, 0} (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+                        (HurwitzRank.U (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))) p))))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10))))
+        (@LT.lt.{0} Nat instLTNat
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10)))
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (Nat.totient
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))))))))
+@HurwitzRank.theorem5_necessary : ∀ {K : Type} [inst : Field.{0} K] [@NumberField.{0} K inst]
+  [inst_2 :
+    @Algebra.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)) Complex.instSemiring]
+  {ι : Type} [inst_3 : Fintype.{0} ι] [inst_4 : DecidableEq.{1} ι] {q k : ι → Nat}
+  [inst_5 : ∀ (i : ι), @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) (q i)]
+  (hp : ∀ (i : ι), @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (q i))
+  (hk : ∀ (i : ι), @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (k i))
+  (hi :
+    @LinearIndependent.{0, 0, 0} (@HurwitzRank.Grid ι q) K Complex (@HurwitzRank.blockValue ι inst_3 q inst_5 k)
+      (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+      Complex.instAddCommMonoid
+      (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+        Complex.instSemiring inst_2)),
+  And (@HurwitzRank.evenSeparated ι q k)
+    (@Eq.{1}
+      (@Subgroup.{0} (@HurwitzRank.Grid ι q)
+        (@Pi.group.{0, 0} ι (fun (i : ι) => HurwitzRank.U (q i)) fun (i : ι) =>
+          @Units.instGroup.{0} (ZMod (q i))
+            (@Semiring.toMonoid.{0} (ZMod (q i))
+              (@CommSemiring.toSemiring.{0} (ZMod (q i))
+                (@CommRing.toCommSemiring.{0} (ZMod (q i)) (ZMod.commRing (q i)))))))
+      (@HurwitzRank.signGroup ι inst_4 K inst inst_2 q k inst_5)
+      (@Top.top.{0}
+        (@Subgroup.{0} (@HurwitzRank.Grid ι q)
+          (@Pi.group.{0, 0} ι (fun (i : ι) => HurwitzRank.U (q i)) fun (i : ι) =>
+            @Units.instGroup.{0} (ZMod (q i))
+              (@Semiring.toMonoid.{0} (ZMod (q i))
+                (@CommSemiring.toSemiring.{0} (ZMod (q i))
+                  (@CommRing.toCommSemiring.{0} (ZMod (q i)) (ZMod.commRing (q i)))))))
+        (@Subgroup.instTop.{0} (@HurwitzRank.Grid ι q)
+          (@Pi.group.{0, 0} ι (fun (i : ι) => HurwitzRank.U (q i)) fun (i : ι) =>
+            @Units.instGroup.{0} (ZMod (q i))
+              (@Semiring.toMonoid.{0} (ZMod (q i))
+                (@CommSemiring.toSemiring.{0} (ZMod (q i))
+                  (@CommRing.toCommSemiring.{0} (ZMod (q i)) (ZMod.commRing (q i)))))))))
+@HurwitzRank.theorem5 : ∀ {K : Type} [inst : Field.{0} K] [@NumberField.{0} K inst]
+  [inst_2 :
+    @Algebra.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)) Complex.instSemiring]
+  {ι : Type} [inst_3 : Fintype.{0} ι] [inst_4 : DecidableEq.{1} ι] {q k : ι → Nat}
+  [inst_5 : ∀ (i : ι), @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) (q i)]
+  (hd : OAI.NumberTheory.Transcendence.MixedTate.DirichletOver OAI.NumberTheory.Transcendence.MixedTate.F1)
+  (hτ :
+    @Membership.mem.{0, 0} Complex
+      (@IntermediateField.{0, 0}
+        (@Subtype.{1} Complex fun (x : Complex) =>
+          @Membership.mem.{0, 0} Complex
+            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero))
+            (@SetLike.instMembership.{0, 0}
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              Complex
+              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)))
+            OAI.NumberTheory.Transcendence.qbar x)
+        Complex
+        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          OAI.NumberTheory.Transcendence.qbar)
+        Complex.instField
+        (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          OAI.NumberTheory.Transcendence.qbar Complex
+          (@CommSemiring.toSemiring.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+          (@Algebra.id.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))))
+      (@SetLike.instMembership.{0, 0}
+        (@IntermediateField.{0, 0}
+          (@Subtype.{1} Complex fun (x : Complex) =>
+            @Membership.mem.{0, 0} Complex
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              (@SetLike.instMembership.{0, 0}
+                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+                Complex
+                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)))
+              OAI.NumberTheory.Transcendence.qbar x)
+          Complex
+          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar)
+          Complex.instField
+          (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar Complex
+            (@CommSemiring.toSemiring.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+            (@Algebra.id.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))))
+        Complex
+        (@IntermediateField.instSetLike.{0, 0}
+          (@Subtype.{1} Complex fun (x : Complex) =>
+            @Membership.mem.{0, 0} Complex
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              (@SetLike.instMembership.{0, 0}
+                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+                Complex
+                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)))
+              OAI.NumberTheory.Transcendence.qbar x)
+          Complex
+          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar)
+          Complex.instField
+          (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar Complex
+            (@CommSemiring.toSemiring.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+            (@Algebra.id.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField))))))
+      OAI.NumberTheory.Transcendence.MixedTate.F1 OAI.NumberTheory.Transcendence.tatePeriod)
+  (hp : ∀ (i : ι), @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (q i))
+  (hk : ∀ (i : ι), @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (k i)),
+  Iff
+    (@LinearIndependent.{0, 0, 0} (@HurwitzRank.Grid ι q) K Complex (@HurwitzRank.blockValue ι inst_3 q inst_5 k)
+      (@CommSemiring.toSemiring.{0} K (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst)))
+      Complex.instAddCommMonoid
+      (@Algebra.toModule.{0, 0} K Complex (@Semifield.toCommSemiring.{0} K (@Field.toSemifield.{0} K inst))
+        Complex.instSemiring inst_2))
+    (And (@HurwitzRank.evenSeparated ι q k)
+      (@Eq.{1}
+        (@Subgroup.{0} (@HurwitzRank.Grid ι q)
+          (@Pi.group.{0, 0} ι (fun (i : ι) => HurwitzRank.U (q i)) fun (i : ι) =>
+            @Units.instGroup.{0} (ZMod (q i))
+              (@Semiring.toMonoid.{0} (ZMod (q i))
+                (@CommSemiring.toSemiring.{0} (ZMod (q i))
+                  (@CommRing.toCommSemiring.{0} (ZMod (q i)) (ZMod.commRing (q i)))))))
+        (@HurwitzRank.signGroup ι inst_4 K inst inst_2 q k inst_5)
+        (@Top.top.{0}
+          (@Subgroup.{0} (@HurwitzRank.Grid ι q)
+            (@Pi.group.{0, 0} ι (fun (i : ι) => HurwitzRank.U (q i)) fun (i : ι) =>
+              @Units.instGroup.{0} (ZMod (q i))
+                (@Semiring.toMonoid.{0} (ZMod (q i))
+                  (@CommSemiring.toSemiring.{0} (ZMod (q i))
+                    (@CommRing.toCommSemiring.{0} (ZMod (q i)) (ZMod.commRing (q i)))))))
+          (@Subgroup.instTop.{0} (@HurwitzRank.Grid ι q)
+            (@Pi.group.{0, 0} ι (fun (i : ι) => HurwitzRank.U (q i)) fun (i : ι) =>
+              @Units.instGroup.{0} (ZMod (q i))
+                (@Semiring.toMonoid.{0} (ZMod (q i))
+                  (@CommSemiring.toSemiring.{0} (ZMod (q i))
+                    (@CommRing.toCommSemiring.{0} (ZMod (q i)) (ZMod.commRing (q i))))))))))
+HurwitzRank.from_assembly_types : ∀ (hd : OAI.NumberTheory.Transcendence.MixedTate.DirichletOverOne)
+  (hK : OAI.NumberTheory.Transcendence.MixedTate.OneKummerTheory),
+  And (OAI.NumberTheory.Transcendence.MixedTate.DirichletOver OAI.NumberTheory.Transcendence.MixedTate.F1)
+    (@Membership.mem.{0, 0} Complex
+      (@IntermediateField.{0, 0}
+        (@Subtype.{1} Complex fun (x : Complex) =>
+          @Membership.mem.{0, 0} Complex
+            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero))
+            (@SetLike.instMembership.{0, 0}
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              Complex
+              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)))
+            OAI.NumberTheory.Transcendence.qbar x)
+        Complex
+        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          OAI.NumberTheory.Transcendence.qbar)
+        Complex.instField
+        (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          OAI.NumberTheory.Transcendence.qbar Complex
+          (@CommSemiring.toSemiring.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+          (@Algebra.id.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))))
+      (@SetLike.instMembership.{0, 0}
+        (@IntermediateField.{0, 0}
+          (@Subtype.{1} Complex fun (x : Complex) =>
+            @Membership.mem.{0, 0} Complex
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              (@SetLike.instMembership.{0, 0}
+                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+                Complex
+                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)))
+              OAI.NumberTheory.Transcendence.qbar x)
+          Complex
+          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar)
+          Complex.instField
+          (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar Complex
+            (@CommSemiring.toSemiring.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+            (@Algebra.id.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))))
+        Complex
+        (@IntermediateField.instSetLike.{0, 0}
+          (@Subtype.{1} Complex fun (x : Complex) =>
+            @Membership.mem.{0, 0} Complex
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              (@SetLike.instMembership.{0, 0}
+                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+                Complex
+                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)))
+              OAI.NumberTheory.Transcendence.qbar x)
+          Complex
+          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar)
+          Complex.instField
+          (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            OAI.NumberTheory.Transcendence.qbar Complex
+            (@CommSemiring.toSemiring.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+            (@Algebra.id.{0} Complex
+              (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField))))))
+      OAI.NumberTheory.Transcendence.MixedTate.F1 OAI.NumberTheory.Transcendence.tatePeriod)

@@ -1,0 +1,78 @@
+HurwitzRank.tau_transcendental : Transcendental (↥OAI.NumberTheory.Transcendence.qbar)
+  OAI.NumberTheory.Transcendence.tatePeriod
+'HurwitzRank.tau_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+HurwitzRank.rank_upper_bound : ∀ (K : Type) [inst : Field K] [NumberField K] [inst_2 : Algebra K ℂ] {B : Type}
+  [Fintype B] {I : B → Type} [inst_4 : (b : B) → Fintype (I b)] (q k : (b : B) → I b → ℕ)
+  [inst_5 : ∀ (b : B) (i : I b), NeZero (q b i)] (hk : ∀ (b : B) (i : I b), 2 ≤ k b i),
+  Module.finrank K ↥(Submodule.span K (Set.range (HurwitzRank.values q k))) ≤
+    Nat.card ↑(Set.range (HurwitzRank.signatures K q k hk))
+'HurwitzRank.rank_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+HurwitzRank.theorem1 : ∀ (K : Type) [inst : Field K] [NumberField K] [inst_2 : Algebra K ℂ] {B : Type} [Fintype B]
+  {I : B → Type} [inst_4 : (b : B) → Fintype (I b)] (q k : (b : B) → I b → ℕ)
+  [inst_5 : ∀ (b : B) (i : I b), NeZero (q b i)],
+  OAI.NumberTheory.Transcendence.MixedTate.DirichletOver OAI.NumberTheory.Transcendence.MixedTate.F1 →
+    OAI.NumberTheory.Transcendence.tatePeriod ∈ OAI.NumberTheory.Transcendence.MixedTate.F1 →
+      ∀ (hk : ∀ (b : B) (i : I b), 2 ≤ k b i),
+        Module.finrank K ↥(Submodule.span K (Set.range (HurwitzRank.values q k))) =
+          Nat.card ↑(Set.range (HurwitzRank.signatures K q k hk))
+'HurwitzRank.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+HurwitzRank.strong_chowla_milnor : OAI.NumberTheory.Transcendence.MixedTate.DirichletOver
+    OAI.NumberTheory.Transcendence.MixedTate.F1 →
+  OAI.NumberTheory.Transcendence.tatePeriod ∈ OAI.NumberTheory.Transcendence.MixedTate.F1 →
+    ∀ {p n : ℕ},
+      1 < p →
+        1 < n →
+          LinearIndependent ℚ fun (a : Option (HurwitzRank.U p)) =>
+            a.elim 1 fun (u : HurwitzRank.U p) => HurwitzZeta.hurwitzZeta ↑(HurwitzRank.arg u) ↑n
+'HurwitzRank.strong_chowla_milnor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HurwitzRank.hamahata_5_2 : ∀ {K : Type} [inst : Field K] [NumberField K] [inst_2 : Algebra K ℂ] {ι : Type}
+  [inst_3 : Fintype ι] {q m : ι → ℕ},
+  OAI.NumberTheory.Transcendence.MixedTate.DirichletOver OAI.NumberTheory.Transcendence.MixedTate.F1 →
+    OAI.NumberTheory.Transcendence.tatePeriod ∈ OAI.NumberTheory.Transcendence.MixedTate.F1 →
+      (∀ (i : ι), 2 < q i) →
+        (Pairwise fun (i j : ι) => (q i).Coprime (q j)) →
+          Irreducible (Polynomial.cyclotomic (∏ i : ι, q i) K) →
+            (∀ (i : ι), 0 < m i) →
+              LinearIndependent K fun (a : HurwitzRank.Grid q) =>
+                ∏ i : ι, ↑(iteratedDeriv (m i) HurwitzRank.psi (HurwitzRank.arg (a i)))
+'HurwitzRank.hamahata_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HurwitzRank.strong_hamahata : ∀ {K : Type} [inst : Field K] [NumberField K] [inst_2 : Algebra K ℂ] {ι : Type}
+  [inst_3 : Fintype ι] {q m : ι → ℕ} [Nonempty ι],
+  OAI.NumberTheory.Transcendence.MixedTate.DirichletOver OAI.NumberTheory.Transcendence.MixedTate.F1 →
+    OAI.NumberTheory.Transcendence.tatePeriod ∈ OAI.NumberTheory.Transcendence.MixedTate.F1 →
+      (∀ (i : ι), 1 < q i) →
+        (Pairwise fun (i j : ι) => (q i).Coprime (q j)) →
+          Irreducible (Polynomial.cyclotomic (∏ i : ι, q i) K) →
+            (∀ (i : ι), 0 < m i) →
+              LinearIndependent K fun (a : Option (HurwitzRank.Grid q)) => a.elim 1 (HurwitzRank.psiProduct m)
+'HurwitzRank.strong_hamahata' depends on axioms: [propext, Classical.choice, Quot.sound]
+HurwitzRank.hamahata_2_3_counterexample : 2 < 12 ∧
+  1 < 2 ∧
+    Irreducible (Polynomial.cyclotomic (12 * 12) ℚ) ∧
+      Module.finrank ℚ
+            ↥(Submodule.span ℚ
+                (Set.range fun (p : HurwitzRank.U 12 × HurwitzRank.U 12) =>
+                  HurwitzRank.X 2 p.1 * HurwitzRank.X 2 p.2)) ≤
+          10 ∧
+        10 * 2 ^ 2 < (12 * 12).totient
+'HurwitzRank.hamahata_2_3_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HurwitzRank.theorem5_necessary : ∀ {K : Type} [inst : Field K] [NumberField K] [inst_2 : Algebra K ℂ] {ι : Type}
+  [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] {q k : ι → ℕ} [inst_5 : ∀ (i : ι), NeZero (q i)],
+  (∀ (i : ι), 2 < q i) →
+    (∀ (i : ι), 2 ≤ k i) →
+      LinearIndependent K (HurwitzRank.blockValue k) → HurwitzRank.evenSeparated q k ∧ HurwitzRank.signGroup K q k = ⊤
+'HurwitzRank.theorem5_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HurwitzRank.theorem5 : ∀ {K : Type} [inst : Field K] [NumberField K] [inst_2 : Algebra K ℂ] {ι : Type}
+  [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] {q k : ι → ℕ} [inst_5 : ∀ (i : ι), NeZero (q i)],
+  OAI.NumberTheory.Transcendence.MixedTate.DirichletOver OAI.NumberTheory.Transcendence.MixedTate.F1 →
+    OAI.NumberTheory.Transcendence.tatePeriod ∈ OAI.NumberTheory.Transcendence.MixedTate.F1 →
+      (∀ (i : ι), 2 < q i) →
+        (∀ (i : ι), 2 ≤ k i) →
+          (LinearIndependent K (HurwitzRank.blockValue k) ↔
+            HurwitzRank.evenSeparated q k ∧ HurwitzRank.signGroup K q k = ⊤)
+'HurwitzRank.theorem5' depends on axioms: [propext, Classical.choice, Quot.sound]
+HurwitzRank.from_assembly_types : OAI.NumberTheory.Transcendence.MixedTate.DirichletOverOne →
+  OAI.NumberTheory.Transcendence.MixedTate.OneKummerTheory →
+    OAI.NumberTheory.Transcendence.MixedTate.DirichletOver OAI.NumberTheory.Transcendence.MixedTate.F1 ∧
+      OAI.NumberTheory.Transcendence.tatePeriod ∈ OAI.NumberTheory.Transcendence.MixedTate.F1
+'HurwitzRank.from_assembly_types' depends on axioms: [propext, Classical.choice, Quot.sound]
