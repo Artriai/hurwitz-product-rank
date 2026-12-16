@@ -38,7 +38,7 @@ Full printed types and axiom reports: [evidence/audit.log](evidence/audit.log) �
 | `strong_hamahata` | [Results.lean](HurwitzRank/Results.lean) | Strengthened Hamahata 5.2 adjoining $1$ and allowing $q_i > 1$ | Explicit `(hd, hτ)` |
 | `theorem5` | [Criterion.lean](HurwitzRank/Criterion.lean) | Exact if-and-only-if full-rank criterion without pairwise coprimality ($\gcd(q_i, q_j) \le 2$ for equal even weights and $\Delta(H)S = G$) | Explicit `(hd, hτ)` |
 | `theorem5_necessary` | [Criterion.lean](HurwitzRank/Criterion.lean) | Necessity of the two full-rank conditions | **None (unconditional)** |
-| `hamahata_2_3_counterexample` | [Counterexample.lean](HurwitzRank/Counterexample.lean) | Unconditional counterexample to the printed non-coprime statement of Hamahata (2020) Theorem 2.3 ($q_1 = q_2 = 12$, $k_1 = k_2 = 2$, $K = \mathbb{Q}$: span $\le 10 < 12 = \varphi(144)/4$; exact rank is $9$) | **None (unconditional)** |
+| `hamahata_2_3_counterexample` | [Counterexample.lean](HurwitzRank/Counterexample.lean) | Unconditional counterexample to the printed non-coprime statement of Hamahata (2020) Theorem 2.3 ($q_1 = q_2 = 12$, $k_1 = k_2 = 2$, $K = \mathbb{Q}$: unconditional upper bound $\le 10 < 12 = \varphi(144)/4$; conditional on ATG via `theorem1`, the exact rank is $9$) | **None (unconditional)** |
 | `tau_transcendental` | [Base.lean](HurwitzRank/Base.lean) | Transcendence of $2\pi i$ (compiled locally from upstream Lindemann–Weierstrass subset) | **None** |
 | `from_assembly_types` | [Bridge.lean](HurwitzRank/Bridge.lean) | Interface type adapter showing `DirichletOverOne` and `OneKummerTheory` supply `(hd, hτ)` | Type check only |
 
