@@ -1,5 +1,7 @@
 # Ranks of Hurwitz Zeta Products (Lean 4 Formalization)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25277983.svg)](https://doi.org/10.5281/zenodo.25277983)
+
 **A character-count rank formula, conditional Lean 4 proofs of the Strong Chowla–Milnor Conjecture and Hamahata's Conjecture 5.2, an exact if-and-only-if full-rank criterion, and an unconditional erratum to Hamahata (2020) Theorem 2.3.**
 
 *2026-12-16 · Research note v2 · Lean 4.34.1*

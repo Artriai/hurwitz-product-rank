@@ -1,5 +1,7 @@
 # Hurwitz zeta products / 赫尔维茨 ζ 函数乘积的秩
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25277983.svg)](https://doi.org/10.5281/zenodo.25277983)
+
 **2026-12-16 · 公开研究稿 v2 · Lean 4.34.1**
 
 ## 先看结果
